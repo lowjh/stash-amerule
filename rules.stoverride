@@ -1,0 +1,92 @@
+# Stash 覆写文件（纯分流规则模板）
+# 已移除全部节点与订阅信息，导入后请自行在「独立节点」组内填入自己的节点名
+name: 个人规则集
+desc: 自用分流规则，不含节点，需自行填入节点
+author: uloow
+category: 分流规则
+icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Roundrobin.png
+version: '1.0.0'
+date: '2026-12-27'
+mode: rule
+log-level: info
+rules: #!replace
+  - RULE-SET,AI规则集,AI
+  - RULE-SET,telegram  ip,节点选择 # telegram ip
+  - RULE-SET,telegram url,节点选择 # telegram url
+  - DOMAIN-SUFFIX,workbuddy.cn,DIRECT
+  - DOMAIN-KEYWORD,chaoxing,DIRECT
+  - DOMAIN-KEYWORD,icloud,DIRECT
+  - DOMAIN-KEYWORD,itunes,DIRECT
+  - DOMAIN-SUFFIX,iosapps.itunes.apple.com,DIRECT
+  - DOMAIN-KEYWORD,kuwo.cn,DIRECT
+  - DOMAIN-SUFFIX,sandbox.itunes.apple.com,DIRECT
+  - DOMAIN-SUFFIX,www.bing.com,DIRECT
+  - PROCESS-NAME,PinnaceHost,DIRECT
+  - DOMAIN-SUFFIX,live.cloudflare.com,DIRECT
+  - DOMAIN-SUFFIX,derp1.tailscale.com,DIRECT
+  - GEOSITE,apple,DIRECT
+  - GEOSITE,cloudflare,DIRECT
+  - GEOSITE,microsoft,DIRECT
+  - DOMAIN-KEYWORD,apple,DIRECT
+  - GEOIP,CN,DIRECT
+  - RULE-SET,广告拦截,REJECT
+  - RULE-SET,国际站点,节点选择 # 国际站点白名单
+  - MATCH,Auto
+  - RULE-SET,秋风广告规则,REJECT # 秋风去广告
+rule-providers:
+  AI规则集:
+    url: https://cdn.jsdelivr.net/gh/VPSDance/ai-proxy-rules@main/rules/stash/global.list
+    behavior: classical
+    format: text
+  国际站点:
+    url: https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/proxy.txt
+    behavior: domain
+    format: yaml
+  广告拦截:
+    url: https://magicrule.pages.dev/data/_shared/artifacts/Advertising_domain_70a0c74c0a76cd88.yaml
+    behavior: domain
+    format: yaml
+  telegram url:
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/telegram.mrs
+    behavior: domain
+    format: mrs
+  telegram  ip:
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/telegram.mrs
+    behavior: ipcidr
+    format: mrs
+  秋风广告规则:
+    url: https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Clash-Classical.yaml
+    behavior: classical
+proxy-groups: #!replace
+  - name: 节点选择
+    type: select
+    proxies:
+      - Auto
+      - 独立节点
+    include-all: false
+    lazy: false
+    benchmark-disabled: false
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Bamboo.png
+    include-all-proxies: false
+    include-all-providers: true
+  - name: AI
+    type: smart
+    icon: https://github.com/shindgewongxj/WHATSINStash/raw/main/icon/degyax3.png
+    include-all: true
+    filter: (?i)(美国|美國|US|USA|United States|🇺🇸|新加坡|狮城|SG|Singapore|🇸🇬|日本|JP|Japan|🇯🇵)
+    interval: 600
+    lazy: false
+    benchmark-disabled: false
+    include-all-providers: true
+  - name: Auto
+    type: smart
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png
+    include-all: true
+    interval: 600
+    lazy: false
+    benchmark-disabled: false
+    include-all-providers: true
+  - name: "独立节点"
+    type: smart
+    include-all: false
+    proxies: [] # 在此填入你自己的节点名，或在 Stash 中删除本组
