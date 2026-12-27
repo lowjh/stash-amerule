@@ -7,13 +7,13 @@
 在 Stash 中：配置 → 覆写 → 添加 → 填入下面的远程地址。
 
 ```
-https://raw.githubusercontent.com/uloow/stash-override/main/rules.stoverride
+https://raw.githubusercontent.com/lowjh/stash-override/main/rules.stoverride
 ```
 
 国内网络拉取 raw.githubusercontent.com 可能失败，可改用 jsDelivr：
 
 ```
-https://cdn.jsdelivr.net/gh/uloow/stash-override@main/rules.stoverride
+https://cdn.jsdelivr.net/gh/lowjh/stash-override@main/rules.stoverride
 ```
 
 ## 内容

@@ -2,7 +2,7 @@
 # 已移除全部节点与订阅信息，导入后请自行在「独立节点」组内填入自己的节点名
 name: 个人规则集
 desc: 自用分流规则，不含节点，需自行填入节点
-author: uloow
+author: lowjh
 category: 分流规则
 icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Roundrobin.png
 version: '1.0.0'
